@@ -10,35 +10,32 @@
  * };
  */
 class Solution {
-    vector<int> arr;
+    TreeNode *first, *middle, *last, *prev;
 
-    void inorderArr(TreeNode* node){
-        if(node==NULL){
-            return;
-        }
-        inorderArr(node->left);
-        arr.push_back(node->val);
-        inorderArr(node->right);
-    }
-    void inorder(TreeNode* node,int& i){
-        if(node==NULL){
-            return;
-        }
-        inorder(node->left,i);
+    void inorder(TreeNode* node){
+        if(node==NULL) return;
 
-        if(arr[i]!=node->val){
-            node->val=arr[i];
-        }
-        i++;
+        inorder(node->left);
 
-        inorder(node->right,i);
+        if(prev!=NULL && (prev->val > node->val)){
+            if(first==NULL){
+                first=prev;
+                middle=node;
+            }else{
+                last=node;
+            }
+        }
+        prev=node;
+        inorder(node->right);
     }
 public:
     void recoverTree(TreeNode* root) {
-        inorderArr(root);
-        sort(arr.begin(),arr.end());
-        
-        int i=0;
-        inorder(root,i);
+        first=middle=last=NULL;
+        prev=new TreeNode(INT_MIN);
+
+        inorder(root);
+
+        if(first && last) swap(first->val, last->val);
+        else if(first && middle) swap(first->val, middle->val);
     }
 };
