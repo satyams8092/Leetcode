@@ -1,7 +1,6 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        vector<int> res;
         map<int,int> mpp;
 
         for(int i=0;i<nums.size();i++){
@@ -12,6 +11,6 @@ public:
             mpp[nums[i]]=i;
         }
 
-        return res;
+        return {-1,-1};
     }
 };
