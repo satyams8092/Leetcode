@@ -1,9 +1,11 @@
 class Solution {
 public:
     string reverseWords(string s) {
-        int n=s.length();
+        int n=s.size();
+        string res="";
+
         reverse(s.begin(),s.end());
-        string ans="";
+
         for(int i=0;i<n;i++){
             string word="";
             while(i<n && s[i]!=' '){
@@ -11,10 +13,11 @@ public:
                 i++;
             }
             reverse(word.begin(),word.end());
+
             if(word.length()>0){
-                ans+=" "+word;
+                res+=" "+word;
             }
         }
-        return ans.substr(1);
+        return res.substr(1);
     }
 };
