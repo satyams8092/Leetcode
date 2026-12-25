@@ -2,23 +2,19 @@ class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) {
         int n=nums.size();
-        vector<int> leftP(n);
-        vector<int> rightP(n);
+        vector<int> res(n);
 
-        leftP[0]=1;
-        rightP[n-1]=1;
+        res[n-1]=1;
 
-        for(int i=1;i<n;i++){
-            leftP[i]=leftP[i-1]*nums[i-1];
+        for(int i=n-2;i>=0;i--){ // storing the right product in the result array itself
+            res[i]=res[i+1]*nums[i+1];
         }
 
-        for(int i=n-2;i>=0;i--){
-            rightP[i]=rightP[i+1]*nums[i+1];
-        }
+        int leftP=1; //for left product
 
-        vector<int> res;
         for(int i=0;i<n;i++){
-            res.push_back(leftP[i]*rightP[i]);
+            res[i]=res[i]*leftP;
+            leftP=leftP*nums[i];
         }
 
         return res;
