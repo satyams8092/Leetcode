@@ -1,26 +1,25 @@
 class Solution {
 public:
     int trap(vector<int>& height) {
-        int n=height.size();
-        vector<int> prefixM(n);
-        vector<int> suffixM(n);
-
-        prefixM[0]=height[0];
-        for(int i=1;i<n;i++){
-            prefixM[i]=max(prefixM[i-1],height[i]);
-        }
-
-        suffixM[n-1]=height[n-1];
-        for(int i=n-2;i>=0;i--){
-            suffixM[i]=max(suffixM[i+1],height[i]);
-        }
-
+        int lMax=0,rMax=0;
+        int l=0,r=height.size()-1;
         int total=0;
-        for(int i=0;i<n;i++){
-            int leftMax=prefixM[i];
-            int rightMax=suffixM[i];
-            if(height[i]<leftMax && height[i]<rightMax){
-                total+=min(leftMax,rightMax)-height[i];
+
+        while(l<r){
+            if(height[l]<height[r]){
+                if(lMax>height[l]){
+                    total+=lMax-height[l];
+                }else{
+                    lMax=height[l];
+                }
+                l=l+1;
+            }else{
+                if(rMax>height[r]){
+                    total+=rMax-height[r];
+                }else{
+                    rMax=height[r];
+                }
+                r=r-1;
             }
         }
         return total;
